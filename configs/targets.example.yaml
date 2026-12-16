@@ -1,0 +1,49 @@
+# Reproducible Data API Benchmark Configuration
+# Supply your own provider API keys via environment variables; never commit secrets.
+
+run:
+  concurrency: 2
+  repeats_per_query: 3
+  timeout_seconds: 30
+  pacing_seconds: 1.5
+
+providers:
+  - id: everyinfra
+    name: EveryInfra
+    base_url: "https://api.everyinfra.com/api/v1/social"
+    auth_header: "Authorization"
+    auth_prefix: "Bearer "
+    api_key_env: "EVERYINFRA_API_KEY"
+    usd_per_1k_requests: 1.50
+    method: POST
+    payload_template:
+      platform: "{platform}"
+      action: "{action}"
+      params:
+        keyword: "{keyword}"
+
+  - id: custom-vendor-b
+    name: "Custom Vendor B (Example)"
+    base_url: "https://api.example.com/v1/search"
+    auth_header: "X-API-Key"
+    auth_prefix: ""
+    api_key_env: "VENDOR_B_API_KEY"
+    usd_per_1k_requests: 3.00
+    method: GET
+    query_params:
+      q: "{keyword}"
+      source: "{platform}"
+
+queries:
+  - platform: tiktok
+    action: search
+    keyword: "skincare serum"
+  - platform: reddit
+    action: search
+    keyword: "ai coding agents"
+  - platform: youtube
+    action: search
+    keyword: "duckdb parquet tutorial"
+  - platform: amazon
+    action: search
+    keyword: "wireless noise cancelling headphones"
