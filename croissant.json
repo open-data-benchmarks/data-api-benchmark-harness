@@ -1,0 +1,53 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/"
+  },
+  "@type": "sc:Dataset",
+  "name": "2026 Web & Social Data API Price, Reliability & MCP Benchmark Corpus",
+  "description": "Empirical benchmark dataset spanning 20 commercial web & social data API providers, 121 platforms, 871 normalized USD endpoints, 7.99M 30-day availability telemetry samples, and 10,644 live MCP agent tool calls.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "version": "2026.12",
+  "datePublished": "2026-12-17",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://bestdataapi.com/datasets/",
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25296259",
+    "https://doi.org/10.5281/zenodo.25315581",
+    "https://doi.org/10.5281/zenodo.25315587",
+    "https://doi.org/10.6084/m9.figshare.35359855.v1",
+    "https://doi.org/10.6084/m9.figshare.35359870.v1",
+    "https://huggingface.co/spaces/everyinfra/web-data-api-benchmark-2026"
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Open Data Benchmarks Research Group",
+    "url": "https://github.com/open-data-benchmarks"
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "live-telemetry-csv",
+      "name": "everyinfra-live-telemetry-2026.csv",
+      "contentUrl": "https://bestdataapi.com/samples/everyinfra-live-telemetry-2026.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "tco-index-csv",
+      "name": "tco-index-2026.csv",
+      "contentUrl": "https://apipricingindex.com/data/tco-index-2026.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "mcp-leaderboard-csv",
+      "name": "mcp-leaderboard-2026.csv",
+      "contentUrl": "https://mcpserverrank.com/data/mcp-leaderboard-2026.csv",
+      "encodingFormat": "text/csv"
+    }
+  ]
+}

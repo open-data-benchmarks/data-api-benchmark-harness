@@ -1,0 +1,66 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[margin=0.75in]{geometry}
+
+\title{\textbf{Empirical Pricing, Coverage, and Effective Reliability Analysis of Commercial Web and Social Data APIs Across 121 Platforms}}
+\author{Open Data Benchmarks Research Group \\ \texttt{research@bestdataapi.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated web and social data extraction underpins modern retrieval-augmented generation (RAG), market intelligence, and autonomous software agents. However, commercial data API providers advertise heterogeneous billing units (requests, credits, compute units, residential gigabytes) alongside mandatory monthly subscription floors, obscuring true effective unit economics. We present an empirical, reproducible pricing and coverage benchmark spanning 20 commercial web and social data API providers, 121 target platforms, and 871 normalized endpoints, paired with 7,992,404 anonymized 30-day extraction telemetry samples. We formalize \emph{Effective Cost per 1,000 Valid Records} ($C_{\mathrm{eff}}$) accounting for schema-valid success rates, anti-bot retry amplification, and subscription amortization. Our findings reveal a $20\times$ dispersion in effective unit cost (\$0.50 to \$10.19 USD/1k at 250k records/month) and show that fixed monthly floors dominate small-to-mid-scale TCO more strongly than nominal per-request rates. All benchmark datasets, telemetry CSVs, and MIT-licensed evaluation harnesses are publicly archived with permanent DOIs (\texttt{10.5281/zenodo.25296259}, \texttt{10.6084/m9.figshare.35359855.v1}).
+\end{abstract}
+
+\section{Introduction}
+Structured access to public web, social media, and e-commerce platforms has shifted from bespoke headless-browser scripts toward managed extraction APIs. Prior web measurement studies documented the rapid proliferation of browser fingerprinting and anti-bot defenses~\cite{jonker2019fingerprint,vastel2020fpstalker}, yet comparative economic and operational measurements of managed extraction APIs remain sparse. Engineering teams face three acute observability gaps: (i) non-comparable credit and compute-unit schedules, (ii) silent billing on HTTP~200 CAPTCHA shells or empty JSON payloads, and (iii) unmodeled monthly minimum commitments.
+
+We address these gaps with three contributions:
+\begin{enumerate}
+  \item A normalized cost model ($C_{\mathrm{eff}}$) converting heterogeneous billing schemes across 20 commercial providers into USD per 1,000 schema-valid records.
+  \item A 121-platform, 871-endpoint empirical catalog paired with 30-day anonymized availability and P50/P95 latency measurements ($N = 7{,}992{,}404$ requests)~\cite{odb2026antibot}.
+  \item An open, MIT-licensed benchmark harness (\texttt{open-data-benchmarks/data-api-benchmark-harness}) and MLCommons Croissant~\cite{mlcommons2024croissant} metadata package enabling independent reproduction.
+\end{enumerate}
+
+\section{Methodology and Cost Normalization}
+Let $p_{\mathrm{list}}$ denote a vendor's advertised USD price per 1,000 raw calls, $r \in (0,1]$ the observed schema-valid response rate (excluding HTTP~403/429/503 errors and HTTP~200 CAPTCHA shells), $M$ the mandatory monthly subscription floor (USD), and $V_k$ monthly demand in thousands of valid records. Effective monthly total cost of ownership (TCO) and effective unit cost are defined as:
+\begin{equation}
+  \mathrm{TCO}(V_k) = \max\!\left(M,\; V_k \cdot \frac{p_{\mathrm{list}}}{r}\right), \qquad C_{\mathrm{eff}}(V_k) = \frac{\mathrm{TCO}(V_k)}{V_k}.
+\end{equation}
+All vendor schedules were audited directly from public pricing pages in Q4~2026 and cross-verified against empirical multi-platform extraction telemetry~\cite{odb2026priceindex}.
+
+\section{Empirical Results}
+Table~\ref{tab:tco} summarizes representative effective unit economics across commercial archetypes at $V_k = 250$ (250,000 valid records/month). Enterprise proxy suites carry monthly minimums of \$99--\$499/mo, inflating $C_{\mathrm{eff}}$ dramatically below 100k records/month, whereas pay-as-you-go direct JSON APIs eliminate floor amortization entirely.
+
+\begin{table}[h]
+\centering
+\caption{Normalized USD/1k Effective Pricing and Monthly TCO at 250k Valid Records/Month (Q4 2026).}
+\label{tab:tco}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Provider Archetype & List/1k & Floor & Eff./1k & 250k TCO \\
+\midrule
+Unified Direct PAYG & \$0.50 & \$0 & \$0.50 & \$125 \\
+LLM Crawler API & \$1.60 & \$16 & \$1.74 & \$435 \\
+Actor Compute Suite & \$2.40 & \$49 & \$2.57 & \$643 \\
+Enterprise Proxy API & \$2.80 & \$99 & \$2.94 & \$735 \\
+Enterprise Suite & \$3.00 & \$499 & \$3.11 & \$778 \\
+Dedicated SERP API & \$10.00 & \$75 & \$10.19 & \$2{,}548 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across 123 observed platforms (7.99M 30-day calls), single-pass extraction availability partitions cleanly into three operational regimes: \textbf{Tier~A} (open search indices and public metadata, 95.0\%--99.9\% SR, P50 1.5--3.5s), \textbf{Tier~B} (short-video feeds and cross-border marketplaces, 80.0\%--94.9\% SR, P50 1.0--10.3s, P95 up to 51s), and \textbf{Tier~C} (strict login-gated social graphs, $<80\%$ single-pass SR without multi-source failover).
+
+\section{Threats to Validity and Reproducibility}
+List prices exclude bespoke enterprise volume discounts negotiated above \$50k/year; telemetry reflects anonymized aggregate routing behavior rather than uniform probing of every paid tier. To maximize auditability, all 871 endpoint price records, 61 high-volume platform telemetry rows, and DuckDB analysis scripts are archived permanently under CC~BY~4.0 / MIT at Zenodo (\texttt{10.5281/zenodo.25296259}), Figshare (\texttt{10.6084/m9.figshare.35359855.v1}), and GitHub.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this benchmark harness, telemetry datasets, or empirical pricing indices in academic or engineering work, please cite the companion publications below."
+title: "Open Data Benchmarks: Reproducible Web & Social Data API Benchmark Harness and 121-Platform Empirical Telemetry"
+version: "2026.12"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/open-data-benchmarks/data-api-benchmark-harness"
+url: "https://bestdataapi.com/datasets/"
+authors:
+  - name: "Open Data Benchmarks Research Group"
+keywords:
+  - web scraping api
+  - model context protocol
+  - mcp server benchmark
+  - coding agents
+  - anti-bot latency
+  - api pricing index
+  - open data
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25296259"
+    description: "Paper #1: 2026 Web & Social Data API Price & Reliability Index (121 Platforms)"
+  - type: doi
+    value: "10.5281/zenodo.25315581"
+    description: "Paper #2: Self-Healing Tool Calls for Coding Agents (3.84M Calls, 10,644 Live MCP Calls)"
+  - type: doi
+    value: "10.5281/zenodo.25315587"
+    description: "Paper #3: Cross-Platform Anti-Bot Latency & Availability Dynamics (7.99M Samples)"
+  - type: doi
+    value: "10.6084/m9.figshare.35359855.v1"
+    description: "Figshare Companion Dataset: 2026 API Price & Reliability Parquet Corpus"
+  - type: doi
+    value: "10.6084/m9.figshare.35359870.v1"
+    description: "Figshare Companion Dataset: 123-Platform Live Availability & Latency Telemetry CSV"
+preferred-citation:
+  type: article
+  title: "Self-Healing Tool Calls for Coding Agents: Empirical Reliability Analysis of Unified MCP and Multi-Source Data Routers"
+  authors:
+    - name: "Open Data Benchmarks Research Group"
+  year: 2026
+  doi: "10.5281/zenodo.25315581"
+  url: "https://doi.org/10.5281/zenodo.25315581"
