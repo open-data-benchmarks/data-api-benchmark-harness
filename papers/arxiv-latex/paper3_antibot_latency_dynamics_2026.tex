@@ -1,0 +1,47 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[margin=0.75in]{geometry}
+
+\title{\textbf{Cross-Platform Anti-Bot Latency and Availability Dynamics Across 123 Web, Social, and E-Commerce Platforms}}
+\author{Open Data Benchmarks Research Group \\ \texttt{research@bestdataapi.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern web data extraction operates across heterogeneous anti-bot defenses ranging from permissive public search indices to session-bound mobile APIs protected by device attestation and dynamic token signing. Using 7,992,404 anonymized 30-day production extraction telemetry samples spanning 123 web, social media, and e-commerce platforms, we characterize empirical availability distributions and P50/P95 tail latency regimes. We establish a three-tier operational taxonomy (Tier~A: 95.0\%--99.9\% availability, Tier~B: 80.0\%--94.9\% availability with P95 tail latency up to 51s, and Tier~C: $<80\%$ single-pass availability requiring multi-source routing) and quantify retry cost amplification under common WAF failure modes (HTTP~403, 429, 502/503, and session-token invalidation). Full anonymized CSV telemetry and reproducible scripts are archived at \texttt{10.5281/zenodo.25315587} and \texttt{10.6084/m9.figshare.35359870.v1}.
+\end{abstract}
+
+\section{Introduction}
+Anti-bot engineering has evolved rapidly from static IP rate-limiting toward multi-layer TLS/JA3 fingerprinting, behavioral challenges, and short-lived cryptographic query tokens~\cite{jonker2019fingerprint,vastel2020fpstalker}. While vendor marketing materials often cite uniform ``99.9\% success'' figures, empirical extraction systems exhibit severe heavy-tailed latency and sharp availability stratification across target classes~\cite{odb2026antibot}.
+
+\section{Empirical Taxonomy (N = 7,992,404 Samples)}
+Table~\ref{tab:tiers} summarizes our 30-day anonymized measurement window across 123 target platforms (61 high-volume platforms exported in the open CSV companion archive).
+
+\begin{table}[h]
+\centering
+\caption{Three-Tier Operational Classification of Anti-Bot Availability and Latency Across 123 Platforms.}
+\label{tab:tiers}
+\small
+\begin{tabular}{llrr}
+\toprule
+Tier & Representative Target Class & 30d SR & P50 / P95 \\
+\midrule
+Tier A & Search Indices, Video Metadata & 95.0--99.9\% & 1.5--3.5s / 7--20s \\
+Tier B & Short-Video, E-Commerce & 80.0--94.9\% & 1.0--10.3s / 4--51s \\
+Tier C & Login-Gated Social Networks & $<80.0\%$ & 5--12s / 20--45s+ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Engineering Implications}
+Static 10-second client timeouts systematically abort valid Tier~B commerce responses whose P95 spans 20--51s, triggering redundant billed retries. Combining schema-validated billing gates with multi-source gateway failover recovers 72.22\% of primary extraction failures~\cite{odb2026mcpfailover}. All datasets and MIT harnesses are permanently archived at Zenodo (\texttt{10.5281/zenodo.25315587}), Figshare (\texttt{10.6084/m9.figshare.35359870.v1}), and GitHub.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
